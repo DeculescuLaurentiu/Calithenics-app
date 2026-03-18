@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Calistenie">
+<meta name="theme-color" content="#0a0a0a">
+<title>Calistenie 30 Zile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#0a0a0a;
+  --bg2:#141414;
+  --bg3:#1e1e1e;
+  --bg4:#2a2a2a;
+  --border:#2a2a2a;
+  --text:#f0f0f0;
+  --text2:#888;
+  --text3:#555;
+  --accent:#c8f566;
+  --accent2:#a8d44a;
+  --blue:#4a9eff;
+  --red:#ff6b6b;
+  --amber:#ffb347;
+  --pull:#4a9eff;
+  --push:#ff6b6b;
+  --core:#a78bfa;
+  --hold:#ffb347;
+  --safe-top:env(safe-area-inset-top);
+  --safe-bot:env(safe-area-inset-bottom);
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow:hidden;}
+#app{display:flex;flex-direction:column;height:100%;max-width:430px;margin:0 auto;position:relative;}
+
+/* Screens */
+.screen{display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(80px + var(--safe-bot));}
+.screen.active{display:block;}
+.screen::-webkit-scrollbar{display:none;}
+
+/* Top bar */
+.topbar{padding:calc(var(--safe-top) + 16px) 20px 12px;background:var(--bg);}
+.topbar h1{font-size:26px;font-weight:600;letter-spacing:-0.5px;}
+.topbar p{font-size:14px;color:var(--text2);margin-top:2px;}
+
+/* Tab bar */
+#tabbar{display:flex;background:rgba(14,14,14,0.95);border-top:0.5px solid var(--border);padding:8px 0 calc(8px + var(--safe-bot));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:0.45;transition:opacity 0.15s;}
+.tab.active{opacity:1;}
+.tab svg{width:22px;height:22px;}
+.tab span{font-size:10px;font-weight:500;}
+.tab.active span{color:var(--accent);}
+.tab.active svg{stroke:var(--accent);}
+
+/* Cards */
+.card{background:var(--bg2);border-radius:16px;border:0.5px solid var(--border);padding:16px;margin:0 16px 12px;}
+.card-sm{background:var(--bg2);border-radius:12px;border:0.5px solid var(--border);padding:12px 14px;}
+
+/* Section */
+.section-title{font-size:12px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin:20px 20px 8px;}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:3px 8px;border-radius:20px;}
+.badge-pull{background:rgba(74,158,255,0.15);color:var(--pull);}
+.badge-push{background:rgba(255,107,107,0.15);color:var(--push);}
+.badge-core{background:rgba(167,139,250,0.15);color:var(--core);}
+.badge-hold{background:rgba(255,179,71,0.15);color:var(--hold);}
+
+/* Button */
+.btn{display:block;width:100%;padding:14px;border-radius:14px;border:none;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;text-align:center;transition:transform 0.1s,opacity 0.1s;}
+.btn:active{transform:scale(0.97);}
+.btn-accent{background:var(--accent);color:#0a0a0a;}
+.btn-secondary{background:var(--bg3);color:var(--text);border:0.5px solid var(--border);}
+.btn-danger{background:rgba(255,107,107,0.15);color:var(--red);border:0.5px solid rgba(255,107,107,0.2);}
+
+/* ==================== SCREEN: AZI ==================== */
+#screen-azi .hero{margin:0 16px 12px;background:var(--bg2);border-radius:20px;border:0.5px solid var(--border);padding:20px;position:relative;overflow:hidden;}
+#screen-azi .hero::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(200,245,102,0.08) 0%,transparent 70%);}
+.hero-label{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.hero-day{font-size:40px;font-weight:600;letter-spacing:-2px;line-height:1;}
+.hero-sub{font-size:14px;color:var(--text2);margin-top:6px;}
+.hero-badge{display:inline-block;background:rgba(200,245,102,0.12);color:var(--accent);font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;margin-top:10px;}
+
+.ex-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--border);}
+.ex-item:last-child{border-bottom:none;}
+.ex-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.ex-dot.pull{background:var(--pull);}
+.ex-dot.push{background:var(--push);}
+.ex-dot.core{background:var(--core);}
+.ex-dot.hold{background:var(--hold);}
+.ex-info{flex:1;}
+.ex-info .name{font-size:14px;font-weight:500;}
+.ex-info .desc{font-size:12px;color:var(--text2);margin-top:1px;}
+.ex-reps{font-size:13px;color:var(--text2);text-align:right;font-family:'DM Mono',monospace;}
+.ex-check{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;flex-shrink:0;}
+.ex-check.done{background:var(--accent);border-color:var(--accent);}
+.ex-check svg{width:12px;height:12px;stroke:#0a0a0a;display:none;}
+.ex-check.done svg{display:block;}
+
+/* Timer */
+#timer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:100;flex-direction:column;align-items:center;justify-content:center;}
+#timer-overlay.show{display:flex;}
+.timer-label{font-size:14px;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;}
+.timer-name{font-size:22px;font-weight:600;margin-bottom:24px;text-align:center;padding:0 32px;}
+.timer-circle{position:relative;width:200px;height:200px;margin-bottom:32px;}
+.timer-circle svg{width:200px;height:200px;transform:rotate(-90deg);}
+.timer-circle .bg{fill:none;stroke:var(--bg3);stroke-width:8;}
+.timer-circle .fg{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1s linear;}
+.timer-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:52px;font-weight:600;font-family:'DM Mono',monospace;letter-spacing:-2px;}
+.timer-unit{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--text2);}
+.timer-btns{display:flex;gap:12px;width:100%;padding:0 32px;}
+
+/* ==================== SCREEN: PROGRAM ==================== */
+.cal-header{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 16px 4px;}
+.cal-header span{font-size:11px;color:var(--text3);text-align:center;font-weight:500;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 16px;}
+.cal-day{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:500;cursor:pointer;border:0.5px solid transparent;transition:all 0.15s;}
+.cal-day.rest{color:var(--text3);}
+.cal-day.work{border-color:var(--border);color:var(--text2);background:var(--bg2);}
+.cal-day.done{background:rgba(200,245,102,0.1);border-color:rgba(200,245,102,0.3);color:var(--accent);}
+.cal-day.today{border-color:var(--accent);color:var(--accent);}
+.cal-day .chk{font-size:8px;color:var(--accent);}
+
+.week-row{display:flex;align-items:center;gap:8px;margin:0 16px 8px;}
+.week-pill{font-size:11px;font-weight:600;color:var(--text3);background:var(--bg3);padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;}
+
+/* ==================== SCREEN: EXERCITII ==================== */
+.filter-row{display:flex;gap:8px;padding:0 16px;overflow-x:auto;margin-bottom:4px;}
+.filter-row::-webkit-scrollbar{display:none;}
+.filter-pill{flex-shrink:0;font-size:12px;font-weight:500;padding:6px 14px;border-radius:20px;border:0.5px solid var(--border);color:var(--text2);cursor:pointer;background:var(--bg2);transition:all 0.15s;}
+.filter-pill.active{background:var(--accent);color:#0a0a0a;border-color:var(--accent);}
+
+.ex-card{background:var(--bg2);border-radius:14px;border:0.5px solid var(--border);padding:14px 16px;margin:0 16px 8px;}
+.ex-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.ex-card-name{font-size:15px;font-weight:500;}
+.ex-card-body{font-size:13px;color:var(--text2);line-height:1.5;}
+.ex-card-meta{display:flex;gap:6px;margin-top:8px;}
+.ex-card-tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--bg3);color:var(--text2);}
+
+/* ==================== SCREEN: STATISTICI ==================== */
+.stats-hero{margin:0 16px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.stat-box{background:var(--bg2);border-radius:14px;border:0.5px solid var(--border);padding:14px;}
+.stat-box .val{font-size:28px;font-weight:600;letter-spacing:-1px;}
+.stat-box .lbl{font-size:12px;color:var(--text2);margin-top:2px;}
+.stat-box .accent{color:var(--accent);}
+
+.prog-ring-wrap{display:flex;justify-content:center;align-items:center;padding:20px 0;}
+.bar-chart{padding:0 20px;}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.bar-label{font-size:12px;color:var(--text2);width:80px;flex-shrink:0;}
+.bar-track{flex:1;background:var(--bg3);border-radius:4px;height:6px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;transition:width 0.5s;}
+.bar-val{font-size:12px;color:var(--text2);font-family:'DM Mono',monospace;width:32px;text-align:right;}
+
+.streak-card{background:linear-gradient(135deg,rgba(200,245,102,0.05),rgba(200,245,102,0.02));border:0.5px solid rgba(200,245,102,0.2);border-radius:16px;padding:20px;margin:0 16px 12px;display:flex;align-items:center;gap:16px;}
+.streak-num{font-size:48px;font-weight:600;color:var(--accent);letter-spacing:-2px;}
+
+/* ==================== SCREEN: SETARI ==================== */
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:0.5px solid var(--border);}
+.settings-row:last-child{border-bottom:none;}
+.settings-label{font-size:15px;}
+.settings-desc{font-size:12px;color:var(--text2);margin-top:2px;}
+.toggle{width:48px;height:28px;background:var(--bg3);border-radius:14px;position:relative;cursor:pointer;transition:background 0.2s;border:0.5px solid var(--border);}
+.toggle.on{background:var(--accent);}
+.toggle-knob{width:22px;height:22px;background:#fff;border-radius:50%;position:absolute;top:2px;left:3px;transition:left 0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.3);}
+.toggle.on .toggle-knob{left:23px;}
+select.native{background:var(--bg3);color:var(--text);border:0.5px solid var(--border);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:14px;}
+
+/* Modals */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:50;align-items:flex-end;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--bg2);border-radius:24px 24px 0 0;padding:20px 20px calc(20px + var(--safe-bot));width:100%;max-height:80vh;overflow-y:auto;animation:slideUp 0.3s ease;}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;background:var(--bg4);border-radius:2px;margin:0 auto 16px;}
+.modal-title{font-size:18px;font-weight:600;margin-bottom:4px;}
+.modal-sub{font-size:13px;color:var(--text2);margin-bottom:16px;}
+
+/* Rest Timer Banner */
+#rest-banner{display:none;position:fixed;bottom:calc(80px + var(--safe-bot) + 10px);left:16px;right:16px;background:var(--bg3);border:0.5px solid var(--border);border-radius:14px;padding:12px 16px;z-index:40;display:none;align-items:center;justify-content:space-between;}
+#rest-banner.show{display:flex;}
+.rest-timer-num{font-size:18px;font-weight:600;font-family:'DM Mono',monospace;color:var(--accent);}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn 0.25s ease forwards;}
+
+/* Scrollable content padding */
+.scroll-pad{height:16px;}
+
+/* Empty state */
+.empty{text-align:center;padding:48px 32px;color:var(--text2);}
+.empty-icon{font-size:40px;margin-bottom:12px;}
+.empty h3{font-size:17px;font-weight:500;color:var(--text);margin-bottom:6px;}
+.empty p{font-size:14px;line-height:1.5;}
+
+/* Confetti overlay */
+#confetti-wrap{display:none;position:fixed;inset:0;pointer-events:none;z-index:200;}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ====== SCREEN: AZI ====== -->
+<div id="screen-azi" class="screen active">
+  <div class="topbar">
+    <p id="top-date" style="font-size:13px;color:var(--text2);margin-bottom:4px;"></p>
+    <h1>Antrenamentul tău</h1>
+  </div>
+  <div id="azi-content"></div>
+  <div class="scroll-pad"></div>
+</div>
+
+<!-- ====== SCREEN: PROGRAM ====== -->
+<div id="screen-program" class="screen">
+  <div class="topbar"><h1>Program 30 zile</h1><p>Atinge o zi pentru detalii</p></div>
+  <div id="program-content"></div>
+  <div class="scroll-pad"></div>
+</div>
+
+<!-- ====== SCREEN: EXERCITII ====== -->
+<div id="screen-exercitii" class="screen">
+  <div class="topbar"><h1>Exerciții</h1><p>Baza de date completă</p></div>
+  <div class="filter-row" id="filter-row"></div>
+  <div id="ex-list"></div>
+  <div class="scroll-pad"></div>
+</div>
+
+<!-- ====== SCREEN: STATISTICI ====== -->
+<div id="screen-statistici" class="screen">
+  <div class="topbar"><h1>Statistici</h1></div>
+  <div id="stats-content"></div>
+  <div class="scroll-pad"></div>
+</div>
+
+<!-- ====== SCREEN: SETARI ====== -->
+<div id="screen-setari" class="screen">
+  <div class="topbar"><h1>Setări</h1></div>
+  <div id="setari-content"></div>
+  <div class="scroll-pad"></div>
+</div>
+
+<!-- Tab Bar -->
+<nav id="tabbar">
+  <div class="tab active" onclick="switchTab('azi')" id="tab-azi">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span>Azi</span>
+  </div>
+  <div class="tab" onclick="switchTab('program')" id="tab-program">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Program</span>
+  </div>
+  <div class="tab" onclick="switchTab('exercitii')" id="tab-exercitii">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 5v14M2 9h4M18 9h4M2 15h4M18 15h4"/></svg>
+    <span>Exerciții</span>
+  </div>
+  <div class="tab" onclick="switchTab('statistici')" id="tab-statistici">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    <span>Statistici</span>
+  </div>
+  <div class="tab" onclick="switchTab('setari')" id="tab-setari">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>Setări</span>
+  </div>
+</nav>
+
+<!-- Timer Overlay -->
+<div id="timer-overlay">
+  <div class="timer-label" id="timer-label">EXERCIȚIU</div>
+  <div class="timer-name" id="timer-ex-name"></div>
+  <div class="timer-circle">
+    <svg viewBox="0 0 200 200">
+      <circle class="bg" cx="100" cy="100" r="88"/>
+      <circle class="fg" id="timer-arc" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="0"/>
+    </svg>
+    <div class="timer-num" id="timer-num">0</div>
+    <div class="timer-unit" id="timer-unit">sec</div>
+  </div>
+  <div class="timer-btns">
+    <button class="btn btn-secondary" style="flex:1" onclick="stopTimer()">Anulează</button>
+    <button class="btn btn-accent" style="flex:2" id="timer-action-btn" onclick="toggleTimer()">Pauză</button>
+  </div>
+</div>
+
+<!-- Rest Banner -->
+<div id="rest-banner">
+  <div>
+    <div style="font-size:12px;color:var(--text2);">Odihnă</div>
+    <div class="rest-timer-num" id="rest-num">60</div>
+  </div>
+  <button onclick="skipRest()" style="background:var(--bg4);border:0.5px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:20px;font-family:inherit;font-size:13px;cursor:pointer;">Skip</button>
+</div>
+
+<!-- Day Modal -->
+<div class="modal-overlay" id="day-modal">
+  <div class="modal" id="day-modal-content"></div>
+</div>
+
+<!-- Confetti -->
+<div id="confetti-wrap"></div>
+
+<script>
+// ======== DATA ========
+const EXERCISES_DB = [
+  {id:'dead-hang',name:'Dead hang',type:'hold',muscle:'Antebrațe, Spate',desc:'Atârnă complet de bară, corpul relaxat. Construiește forța de prindere și decomprimă coloana.',tips:'Respiră adânc. Nu te rigidiza. Umerii sus spre urechi la final.',week:[1,2,3,4],video:null},
+  {id:'scap-pull',name:'Scapular pulls',type:'pull',muscle:'Trapez inferior, Romboizi',desc:'Fără să îndoi coatele, trage omoplații în jos și spre interior. Fundamentul tracțiunii corecte.',tips:'Gândește-te că împingi omoplații spre buzunarul din spate al pantalonului.',week:[1,2],video:null},
+  {id:'inv-row',name:'Inverted rows',type:'pull',muscle:'Spate lat, Biceps',desc:'Pe o bară joasă sau marginea mesei. Corp drept, trage pieptul la bară.',tips:'Cu cât picioarele sunt mai ridicate, cu atât e mai greu. Începe orizontal.',week:[1,2,3],video:null},
+  {id:'neg-pull',name:'Negative pull-ups',type:'pull',muscle:'Lat, Biceps, Core',desc:'Urcă pe scaun cu bărbia deasupra barei. Coboară controlat în 5-8 secunde.',tips:'Acesta este exercițiul cheie. Coboară cât mai lent poți. Nu "cazi" în jos.',week:[1,2,3,4],video:null},
+  {id:'iso-hold',name:'Isometric hold (top)',type:'hold',muscle:'Lat, Biceps, Core',desc:'Urcă pe scaun cu bărbia la bară. Menține poziția cât mai mult.',tips:'Contractă tot — lat, biceps, core. Nu ridica umerii spre urechi.',week:[3,4],video:null},
+  {id:'partial-pull',name:'Partial pull-ups',type:'pull',muscle:'Lat, Biceps',desc:'Din dead hang, trage până la jumătate din mișcare. Construiește forța în zona inferioară.',tips:'Focusează-te pe tragerea coatelor spre șolduri, nu spre urechi.',week:[4],video:null},
+  {id:'full-pull',name:'Tracțiune completă',type:'pull',muscle:'Lat, Biceps, Core',desc:'Mișcarea completă. Din dead hang, bărbia clar deasupra barei. Coboară complet.',tips:'Trage coatele spre podea. Gândește-te că împingi bara spre piept.',week:[4],video:null},
+  {id:'dips-neg',name:'Dips — negative',type:'push',muscle:'Triceps, Pectoral, Umeri',desc:'Pe paralele, urcă pe scaun în poziția de sus. Coboară lent în 5 secunde.',tips:'Coatele se duc spre spate, nu în lateral. Corpul ușor aplecat înainte.',week:[1,2],video:null},
+  {id:'dips-full',name:'Dips',type:'push',muscle:'Triceps, Pectoral, Umeri',desc:'Mișcare completă pe paralele. Coboară până când brațele fac unghi de 90°.',tips:'Coboară complet, urcă complet. Nu te opri la jumătate.',week:[3,4],video:null},
+  {id:'pushups',name:'Push-ups',type:'push',muscle:'Pectoral, Triceps, Umeri',desc:'Flotări clasice. Corp perfect drept. Coatele la 45° față de corp.',tips:'Strânge fesele și abdomenul. Nu lăsa bazinul să cadă.',week:[1,2],video:null},
+  {id:'pike-push',name:'Pike push-ups',type:'push',muscle:'Umeri, Triceps',desc:'Corp în formă de V inversat, cap spre podea. Pregătire pentru handstand push-up.',tips:'Cu cât picioarele sunt mai aproape de mâini, cu atât e mai greu.',week:[3,4],video:null},
+  {id:'bench-dips',name:'Bench dips',type:'push',muscle:'Triceps',desc:'Mâinile pe un scaun sau pat, picioarele întinse. Coboară cu coatele spre spate.',tips:'Nu lăsa umerii să urce spre urechi. Menține spatele aproape de scaun.',week:[1],video:null},
+  {id:'knee-raise',name:'Knee raises',type:'core',muscle:'Abdomeni, Hip flexors',desc:'Atârnat de bară, ridică genunchii spre piept. Mișcare controlată, fără balans.',tips:'Nu te balansa. Dacă e prea greu, încearcă L-sit pe scaune.',week:[1,2,3,4],video:null},
+  {id:'l-sit',name:'L-sit pe paralele',type:'core',muscle:'Abdomeni, Hip flexors, Triceps',desc:'Pe paralele, ridică și ține picioarele orizontale în față.',tips:'Începe cu genunchii îndoiți (tuck L-sit) și progresează spre picioare drepte.',week:[3,4],video:null},
+];
+
+const WORKOUTS = {
+  1: {week:1,name:'Activare',color:'#4a9eff',exercises:[
+    {id:'dead-hang',sets:3,reps:'15 sec',rest:60},
+    {id:'scap-pull',sets:3,reps:'8 rep',rest:60},
+    {id:'inv-row',sets:3,reps:'8 rep',rest:90},
+    {id:'bench-dips',sets:3,reps:'10 rep',rest:60},
+    {id:'neg-pull',sets:3,reps:'3 rep × 5 sec',rest:120},
+    {id:'pushups',sets:3,reps:'8 rep',rest:60},
+    {id:'knee-raise',sets:3,reps:'8 rep',rest:60},
+  ]},
+  2: {week:1,name:'Activare',color:'#4a9eff',exercises:[
+    {id:'dead-hang',sets:3,reps:'20 sec',rest:60},
+    {id:'scap-pull',sets:3,reps:'10 rep',rest:60},
+    {id:'inv-row',sets:3,reps:'10 rep',rest:90},
+    {id:'bench-dips',sets:3,reps:'12 rep',rest:60},
+    {id:'neg-pull',sets:3,reps:'3 rep × 5 sec',rest:120},
+    {id:'pushups',sets:3,reps:'10 rep',rest:60},
+    {id:'knee-raise',sets:3,reps:'10 rep',rest:60},
+  ]},
+  3: {week:1,name:'Activare',color:'#4a9eff',exercises:[
+    {id:'dead-hang',sets:3,reps:'20 sec',rest:60},
+    {id:'scap-pull',sets:4,reps:'8 rep',rest:60},
+    {id:'inv-row',sets:3,reps:'10 rep',rest:90},
+    {id:'neg-pull',sets:3,reps:'4 rep × 5 sec',rest:120},
+    {id:'pushups',sets:3,reps:'10 rep',rest:60},
+    {id:'knee-raise',sets:3,reps:'10 rep',rest:60},
+  ]},
+  4: {week:1,name:'Activare',color:'#4a9eff',exercises:[
+    {id:'dead-hang',sets:3,reps:'25 sec',rest:60},
+    {id:'scap-pull',sets:4,reps:'10 rep',rest:60},
+    {id:'inv-row',sets:4,reps:'8 rep',rest:90},
+    {id:'neg-pull',sets:4,reps:'3 rep × 5 sec',rest:120},
+    {id:'bench-dips',sets:3,reps:'12 rep',rest:60},
+    {id:'pushups',sets:3,reps:'12 rep',rest:60},
+    {id:'knee-raise',sets:3,reps:'10 rep',rest:60},
+  ]},
+  5: {week:1,name:'Activare',color:'#4a9eff',exercises:[
+    {id:'dead-hang',sets:3,reps:'25 sec',rest:60},
+    {id:'inv-row',sets:4,reps:'10 rep',rest:90},
+    {id:'neg-pull',sets:4,reps:'3 rep × 6 sec',rest:120},
+    {id:'dips-neg',sets:3,reps:'3 rep × 5 sec',rest:90},
+    {id:'pushups',sets:4,reps:'10 rep',rest:60},
+    {id:'knee-raise',sets:3,reps:'12 rep',rest:60},
+  ]},
+  8: {week:2,name:'Volum',color:'#a78bfa',exercises:[
+    {id:'dead-hang',sets:3,reps:'25 sec',rest:60},
+    {id:'scap-pull',sets:3,reps:'10 rep',rest:60},
+    {id:'inv-row',sets:4,reps:'10 rep',rest:90},
+    {id:'neg-pull',sets:4,reps:'3 rep × 6 sec',rest:120},
+    {id:'dips-neg',sets:3,reps:'5 rep',rest:90},
+    {id:'pushups',sets:4,reps:'10 rep',rest:60},
+    {id:'knee-raise',sets:3,reps:'10 rep',rest:60},
+  ]},
+  9: {week:2,name:'Volum',color:'#a78bfa',exercises:[
+    {id:'dead-hang',sets:3,reps:'30 sec',rest:60},
+    {id:'inv-row',sets:4,reps:'12 rep',rest:90},
+    {id:'neg-pull',sets:4,reps:'3 rep × 6 sec',rest:120},
+    {id:'dips-neg',sets:3,reps:'5 rep',rest:90},
+    {id:'pushups',sets:4,reps:'12 rep',rest:60},
+    {id:'knee-raise',sets:4,reps:'10 rep',rest:60},
+  ]},
+  10: {week:2,name:'Volum',color:'#a78bfa',exercises:[
+    {id:'dead-hang',sets:3,reps:'30 sec',rest:60},
+    {id:'scap-pull',sets:3,reps:'12 rep',rest:60},
+    {id:'inv-row',sets:4,reps:'12 rep',rest:90},
+    {id:'neg-pull',sets:5,reps:'3 rep × 6 sec',rest:120},
+    {id:'dips-full',sets:3,reps:'5 rep',rest:90},
+    {id:'pushups',sets:4,reps:'12 rep',rest:60},
+    {id:'knee-raise',sets:4,reps:'12 rep',rest:60},
+  ]},
+  11: {week:2,name:'Volum',color:'#a78bfa',exercises:[
+    {id:'dead-hang',sets:4,reps:'30 sec',rest:60},
+    {id:'inv-row',sets:4,reps:'12 rep',rest:90},
+    {id:'neg-pull',sets:5,reps:'3 rep × 6 sec',rest:120},
+    {id:'dips-full',sets:3,reps:'6 rep',rest:90},
+    {id:'pike-push',sets:3,reps:'6 rep',rest:60},
+    {id:'knee-raise',sets:4,reps:'12 rep',rest:60},
+  ]},
+  12: {week:2,name:'Volum',color:'#a78bfa',exercises:[
+    {id:'dead-hang',sets:3,reps:'35 sec',rest:60},
+    {id:'inv-row',sets:5,reps:'10 rep',rest:90},
+    {id:'neg-pull',sets:5,reps:'3 rep × 7 sec',rest:120},
+    {id:'dips-full',sets:4,reps:'6 rep',rest:90},
+    {id:'pike-push',sets:3,reps:'8 rep',rest:60},
+    {id:'knee-raise',sets:4,reps:'12 rep',rest:60},
+  ]},
+  15: {week:3,name:'Forță',color:'#ffb347',exercises:[
+    {id:'dead-hang',sets:3,reps:'30 sec',rest:60},
+    {id:'neg-pull',sets:5,reps:'3 rep × 7 sec',rest:120},
+    {id:'inv-row',sets:4,reps:'12 rep',rest:90},
+    {id:'iso-hold',sets:3,reps:'5 sec',rest:90},
+    {id:'dips-full',sets:4,reps:'8 rep',rest:90},
+    {id:'pike-push',sets:3,reps:'8 rep',rest:60},
+    {id:'knee-raise',sets:4,reps:'10 rep',rest:60},
+  ]},
+  16: {week:3,name:'Forță',color:'#ffb347',exercises:[
+    {id:'dead-hang',sets:3,reps:'35 sec',rest:60},
+    {id:'neg-pull',sets:5,reps:'3 rep × 7 sec',rest:120},
+    {id:'iso-hold',sets:3,reps:'8 sec',rest:90},
+    {id:'dips-full',sets:4,reps:'8 rep',rest:90},
+    {id:'pike-push',sets:3,reps:'10 rep',rest:60},
+    {id:'l-sit',sets:3,reps:'10 sec',rest:60},
+  ]},
+  17: {week:3,name:'Forță',color:'#ffb347',exercises:[
+    {id:'dead-hang',sets:3,reps:'35 sec',rest:60},
+    {id:'neg-pull',sets:5,reps:'3 rep × 7 sec',rest:120},
+    {id:'partial-pull',sets:3,reps:'5 rep',rest:90},
+    {id:'iso-hold',sets:3,reps:'8 sec',rest:90},
+    {id:'dips-full',sets:4,reps:'10 rep',rest:90},
+    {id:'pike-push',sets:4,reps:'8 rep',rest:60},
+    {id:'l-sit',sets:3,reps:'12 sec',rest:60},
+  ]},
+  18: {week:3,name:'Forță',color:'#ffb347',exercises:[
+    {id:'dead-hang',sets:4,reps:'30 sec',rest:60},
+    {id:'neg-pull',sets:5,reps:'3 rep × 8 sec',rest:120},
+    {id:'partial-pull',sets:3,reps:'6 rep',rest:90},
+    {id:'iso-hold',sets:3,reps:'10 sec',rest:90},
+    {id:'dips-full',sets:4,reps:'10 rep',rest:90},
+    {id:'l-sit',sets:3,reps:'12 sec',rest:60},
+  ]},
+  19: {week:3,name:'Forță',color:'#ffb347',exercises:[
+    {id:'dead-hang',sets:4,reps:'35 sec',rest:60},
+    {id:'neg-pull',sets:6,reps:'3 rep × 8 sec',rest:120},
+    {id:'partial-pull',sets:3,reps:'8 rep',rest:90},
+    {id:'iso-hold',sets:4,reps:'10 sec',rest:90},
+    {id:'dips-full',sets:4,reps:'12 rep',rest:90},
+    {id:'pike-push',sets:4,reps:'10 rep',rest:60},
+    {id:'l-sit',sets:4,reps:'12 sec',rest:60},
+  ]},
+  22: {week:4,name:'Peak',color:'#c8f566',exercises:[
+    {id:'dead-hang',sets:3,reps:'30 sec',rest:60},
+    {id:'neg-pull',sets:5,reps:'3 rep × 8 sec',rest:120},
+    {id:'iso-hold',sets:3,reps:'10 sec',rest:90},
+    {id:'partial-pull',sets:3,reps:'8 rep',rest:90},
+    {id:'dips-full',sets:4,reps:'10 rep',rest:90},
+    {id:'pike-push',sets:3,reps:'10 rep',rest:60},
+    {id:'l-sit',sets:3,reps:'15 sec',rest:60},
+  ]},
+  23: {week:4,name:'Peak',color:'#c8f566',exercises:[
+    {id:'dead-hang',sets:3,reps:'35 sec',rest:60},
+    {id:'neg-pull',sets:5,reps:'3 rep × 8 sec',rest:120},
+    {id:'iso-hold',sets:4,reps:'10 sec',rest:90},
+    {id:'partial-pull',sets:4,reps:'8 rep',rest:90},
+    {id:'dips-full',sets:4,reps:'12 rep',rest:90},
+    {id:'l-sit',sets:4,reps:'15 sec',rest:60},
+  ]},
+  24: {week:4,name:'Peak',color:'#c8f566',exercises:[
+    {id:'dead-hang',sets:3,reps:'30 sec',rest:60},
+    {id:'neg-pull',sets:5,reps:'3 rep × 8 sec',rest:120},
+    {id:'iso-hold',sets:4,reps:'12 sec',rest:90},
+    {id:'partial-pull',sets:4,reps:'8 rep',rest:90},
+    {id:'dips-full',sets:5,reps:'10 rep',rest:90},
+    {id:'pike-push',sets:4,reps:'10 rep',rest:60},
+    {id:'l-sit',sets:4,reps:'15 sec',rest:60},
+  ]},
+  25: {week:4,name:'Peak',color:'#c8f566',exercises:[
+    {id:'dead-hang',sets:3,reps:'35 sec',rest:60},
+    {id:'neg-pull',sets:5,reps:'3 rep × 8 sec',rest:120},
+    {id:'iso-hold',sets:4,reps:'12 sec',rest:90},
+    {id:'partial-pull',sets:4,reps:'10 rep',rest:90},
+    {id:'full-pull',sets:1,reps:'max reps — TEST',rest:180},
+    {id:'dips-full',sets:4,reps:'12 rep',rest:90},
+    {id:'l-sit',sets:4,reps:'15 sec',rest:60},
+  ]},
+  26: {week:4,name:'Peak',color:'#c8f566',exercises:[
+    {id:'dead-hang',sets:3,reps:'35 sec',rest:60},
+    {id:'neg-pull',sets:5,reps:'3 rep × 8 sec',rest:120},
+    {id:'iso-hold',sets:4,reps:'12 sec',rest:90},
+    {id:'partial-pull',sets:4,reps:'10 rep',rest:90},
+    {id:'full-pull',sets:1,reps:'max reps — TEST FINAL',rest:180},
+    {id:'dips-full',sets:5,reps:'10 rep',rest:90},
+    {id:'l-sit',sets:4,reps:'15 sec',rest:60},
+  ]},
+};
+
+const WORKOUT_DAYS = [1,2,3,4,5,8,9,10,11,12,15,16,17,18,19,22,23,24,25,26];
+const WEEK_TIPS = {
+  1:'Focusul: înveți să "tragi" cu spatele, nu cu brațele. La scapular pulls, gândește-te că împingi omoplații spre buzunarul din spate.',
+  2:'Crești volumul față de S1. Calitatea primează față de număr. Dacă forma se strică, odihnește-te mai mult.',
+  3:'Săptămâna grea. Negative de 7-8 secunde înseamnă că ești deja mai puternic decât mulți oameni care merg la sală.',
+  4:'Ziua 25 și 26 sunt zilele de test. Nu forța tracțiunea înainte — las-o după ce corpul e cald. Ești pregătit.'
+};
+
+function dayToWeek(d){if(d<=5)return 1;if(d<=12)return 2;if(d<=19)return 3;return 4;}
+function getExById(id){return EXERCISES_DB.find(e=>e.id===id)||{name:id,type:'pull',desc:''};}
+
+// ======== STATE ========
+let state = {
+  completed: [],
+  currentDay: 1,
+  startDate: null,
+  exProgress: {},
+  reminders: false,
+  reminderTime: '09:00',
+  notifications: true,
+};
+
+function load(){
+  try{const s=localStorage.getItem('cal30v2');if(s)state={...state,...JSON.parse(s)};}catch(e){}
+  if(!state.startDate){state.startDate=new Date().toISOString();}
+  save();
+}
+function save(){try{localStorage.setItem('cal30v2',JSON.stringify(state));}catch(e){}}
+
+function getActiveProgramDay(){
+  const start=new Date(state.startDate);
+  const now=new Date();
+  const diff=Math.floor((now-start)/(1000*60*60*24))+1;
+  const d=Math.max(1,Math.min(diff,30));
+  for(let i=d;i>=1;i--){if(WORKOUT_DAYS.includes(i)&&!state.completed.includes(i))return i;}
+  for(let i=d;i<=30;i++){if(WORKOUT_DAYS.includes(i)&&!state.completed.includes(i))return i;}
+  return 26;
+}
+
+// ======== TIMER ========
+let timerInterval=null, timerSec=0, timerTotal=0, timerRunning=false;
+let restInterval=null, restSec=0;
+let currentTimerExName='';
+
+function startExTimer(name,sec){
+  currentTimerExName=name;
+  timerSec=sec;timerTotal=sec;timerRunning=true;
+  document.getElementById('timer-ex-name').textContent=name;
+  document.getElementById('timer-label').textContent='EXERCIȚIU';
+  document.getElementById('timer-action-btn').textContent='Pauză';
+  updateTimerUI();
+  document.getElementById('timer-overlay').classList.add('show');
+  timerInterval=setInterval(()=>{
+    if(!timerRunning)return;
+    timerSec--;
+    updateTimerUI();
+    if(timerSec<=0){clearInterval(timerInterval);endTimer();}
+  },1000);
+}
+
+function updateTimerUI(){
+  const arc=document.getElementById('timer-arc');
+  const circ=553;
+  const offset=circ-(circ*(timerTotal-timerSec)/timerTotal);
+  arc.style.strokeDashoffset=offset;
+  document.getElementById('timer-num').textContent=timerSec;
+}
+
+function endTimer(){
+  document.getElementById('timer-overlay').classList.remove('show');
+  vibrate();
+}
+
+function toggleTimer(){
+  timerRunning=!timerRunning;
+  document.getElementById('timer-action-btn').textContent=timerRunning?'Pauză':'Continua';
+}
+
+function stopTimer(){
+  clearInterval(timerInterval);
+  document.getElementById('timer-overlay').classList.remove('show');
+}
+
+function startRestTimer(sec){
+  clearInterval(restInterval);
+  restSec=sec;
+  const banner=document.getElementById('rest-banner');
+  banner.classList.add('show');
+  document.getElementById('rest-num').textContent=restSec;
+  restInterval=setInterval(()=>{
+    restSec--;
+    document.getElementById('rest-num').textContent=restSec;
+    if(restSec<=0){skipRest();}
+  },1000);
+}
+
+function skipRest(){
+  clearInterval(restInterval);
+  document.getElementById('rest-banner').classList.remove('show');
+}
+
+function vibrate(){if(navigator.vibrate)navigator.vibrate([100,50,100]);}
+
+// ======== SCREEN: AZI ========
+function renderAzi(){
+  const d=getActiveProgramDay();
+  state.currentDay=d;
+  const wo=WORKOUTS[d];
+  const isRest=!wo;
+  const today=new Date();
+  const dayNames=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
+  const months=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
+  document.getElementById('top-date').textContent=`${dayNames[today.getDay()]}, ${today.getDate()} ${months[today.getMonth()]}`;
+
+  const done=state.completed.includes(d);
+  const w=dayToWeek(d);
+  const wColors={'1':'#4a9eff','2':'#a78bfa','3':'#ffb347','4':'#c8f566'};
+  const col=wo?wo.color:'#555';
+
+  let html=`<div id="screen-azi" style=""></div>`;
+
+  html=`
+  <div class="fade-in">
+  <div style="margin:0 16px 12px;background:var(--bg2);border-radius:20px;border:0.5px solid var(--border);padding:20px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle,${col}18 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Ziua ${d} din 30</div>
+    <div style="font-size:36px;font-weight:600;letter-spacing:-1.5px;line-height:1;">${isRest?'Zi de odihnă':wo.name}</div>
+    <div style="font-size:14px;color:var(--text2);margin-top:6px;">${isRest?'Recuperare activă. Încearcă un mers de 20 min.':'Săptămâna '+w+' din 4'}</div>
+    ${done?'<div style="display:inline-block;background:rgba(200,245,102,0.12);color:var(--accent);font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px;margin-top:10px;">Finalizat ✓</div>':''}
+  </div>`;
+
+  if(isRest){
+    html+=`<div class="card" style="text-align:center;padding:32px 20px;">
+      <div style="font-size:36px;margin-bottom:12px;">🛋️</div>
+      <div style="font-size:17px;font-weight:500;margin-bottom:8px;">Ziua ta liberă</div>
+      <div style="font-size:14px;color:var(--text2);line-height:1.5;">Mușchii cresc în odihnă, nu în antrenament. Mergi la plimbare, mănâncă bine, dormi suficient.</div>
+    </div>`;
+  } else {
+    // Exercise list
+    html+=`<div class="section-title">Exerciții — ${wo.exercises.length} mișcări</div>`;
+    html+=`<div class="card" style="padding:0 16px;">`;
+    wo.exercises.forEach((ex,i)=>{
+      const exData=getExById(ex.id);
+      const isExDone=(state.exProgress[d]||[]).includes(i);
+      const typeColors={pull:'#4a9eff',push:'#ff6b6b',core:'#a78bfa',hold:'#ffb347'};
+      const dotColor=typeColors[exData.type]||'#888';
+      html+=`<div class="ex-item" id="exitem-${i}">
+        <div class="ex-dot ${exData.type}" style="background:${dotColor};"></div>
+        <div class="ex-info">
+          <div class="name">${exData.name}</div>
+          <div class="desc">${ex.sets} serii × ${ex.reps}</div>
+        </div>
+        <button onclick="startExercise(${d},${i})" style="background:var(--bg3);border:0.5px solid var(--border);color:var(--text2);padding:5px 10px;border-radius:20px;font-size:12px;font-family:inherit;cursor:pointer;">Timer</button>
+        <div class="ex-check ${isExDone?'done':''}" onclick="toggleExDone(${d},${i})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>`;
+    });
+    html+=`</div>`;
+
+    // Tip
+    html+=`<div style="margin:0 16px;background:rgba(74,158,255,0.06);border-left:2px solid var(--blue);border-radius:0 12px 12px 0;padding:12px 14px;">
+      <div style="font-size:12px;color:var(--blue);font-weight:500;margin-bottom:4px;">💡 Sfatul săptămânii</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.5;">${WEEK_TIPS[w]}</div>
+    </div>`;
+
+    // CTA
+    html+=`<div style="padding:16px;">`;
+    if(!done){
+      html+=`<button class="btn btn-accent" onclick="markDayDone(${d})">Marchează ziua ca finalizată</button>`;
+    } else {
+      html+=`<button class="btn btn-secondary" onclick="unmarkDay(${d})">Anulează finalizarea</button>`;
+    }
+    html+=`</div>`;
+  }
+  html+=`</div>`;
+  document.getElementById('azi-content').innerHTML=html;
+}
+
+function startExercise(day,idx){
+  const wo=WORKOUTS[day];
+  const ex=wo.exercises[idx];
+  const exData=getExById(ex.id);
+  const repsStr=ex.reps;
+  const match=repsStr.match(/(\d+)\s*sec/);
+  if(match){
+    startExTimer(exData.name,parseInt(match[1]));
+  } else {
+    const rest=ex.rest||60;
+    startRestTimer(rest);
+  }
+}
+
+function toggleExDone(day,idx){
+  if(!state.exProgress[day])state.exProgress[day]=[];
+  const arr=state.exProgress[day];
+  const i=arr.indexOf(idx);
+  if(i===-1)arr.push(idx);else arr.splice(i,1);
+  save();
+  const el=document.getElementById(`exitem-${idx}`);
+  if(el){const chk=el.querySelector('.ex-check');if(chk){chk.classList.toggle('done',arr.includes(idx));}}
+  // Start rest timer on check
+  const wo=WORKOUTS[day];
+  if(wo&&arr.includes(idx)){
+    const ex=wo.exercises[idx];
+    if(ex){startRestTimer(ex.rest||60);}
+  }
+}
+
+function markDayDone(d){
+  if(!state.completed.includes(d)){state.completed.push(d);save();}
+  confetti();
+  renderAzi();
+}
+function unmarkDay(d){
+  state.completed=state.completed.filter(x=>x!==d);save();renderAzi();
+}
+
+// ======== SCREEN: PROGRAM ========
+function renderProgram(){
+  let html='<div class="fade-in">';
+  const weeks=[
+    {num:1,days:[1,2,3,4,5,null,null],name:'Activare',color:'#4a9eff'},
+    {num:2,days:[8,9,10,11,12,null,null],name:'Volum',color:'#a78bfa'},
+    {num:3,days:[15,16,17,18,19,null,null],name:'Forță',color:'#ffb347'},
+    {num:4,days:[22,23,24,25,26,null,null],name:'Peak',color:'#c8f566'},
+  ];
+  const dayLabels=['L','M','M','J','V','S','D'];
+
+  // Header row
+  html+=`<div class="cal-header">`;
+  dayLabels.forEach(l=>html+=`<span>${l}</span>`);
+  html+=`</div>`;
+
+  weeks.forEach(w=>{
+    html+=`<div class="week-row"><div class="week-pill" style="color:${w.color};">S${w.num} — ${w.name}</div></div>`;
+    html+=`<div class="cal-grid" style="margin-bottom:12px;">`;
+    w.days.forEach(d=>{
+      if(!d){html+=`<div class="cal-day rest"></div>`;return;}
+      const done=state.completed.includes(d);
+      const current=d===state.currentDay;
+      let cls='cal-day work';
+      if(done)cls='cal-day done';
+      else if(current)cls='cal-day today';
+      html+=`<div class="${cls}" onclick="openDayModal(${d})">
+        <span style="font-size:13px;">Z${d}</span>
+        ${done?'<span class="chk">✓</span>':''}
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+
+  // Progress bar
+  const pct=Math.round(state.completed.length/20*100);
+  html+=`<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span style="font-size:14px;font-weight:500;">Progres total</span>
+      <span style="font-size:14px;color:var(--accent);font-family:'DM Mono',monospace;">${pct}%</span>
+    </div>
+    <div style="background:var(--bg3);border-radius:4px;height:6px;overflow:hidden;">
+      <div style="height:100%;width:${pct}%;background:var(--accent);border-radius:4px;transition:width 0.5s;"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px;">
+      <span style="font-size:12px;color:var(--text2);">${state.completed.length} zile completate</span>
+      <span style="font-size:12px;color:var(--text2);">${20-state.completed.length} rămase</span>
+    </div>
+  </div>`;
+
+  html+=`</div>`;
+  document.getElementById('program-content').innerHTML=html;
+}
+
+function openDayModal(d){
+  const wo=WORKOUTS[d];
+  const done=state.completed.includes(d);
+  const w=dayToWeek(d);
+  let html=`<div class="modal-handle"></div>
+    <div class="modal-title">Ziua ${d}</div>
+    <div class="modal-sub" style="color:var(--text2);">Săptămâna ${w} — ${wo?wo.name:'Antrenament'}</div>`;
+  if(wo){
+    html+=`<div style="margin-bottom:16px;">`;
+    wo.exercises.forEach(ex=>{
+      const exData=getExById(ex.id);
+      const typeColors={pull:'#4a9eff',push:'#ff6b6b',core:'#a78bfa',hold:'#ffb347'};
+      const col=typeColors[exData.type]||'#888';
+      html+=`<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border);">
+        <div style="width:8px;height:8px;border-radius:50%;background:${col};flex-shrink:0;"></div>
+        <div style="flex:1;font-size:14px;">${exData.name}</div>
+        <div style="font-size:13px;color:var(--text2);font-family:'DM Mono',monospace;">${ex.sets}×${ex.reps}</div>
+      </div>`;
+    });
+    html+=`</div>`;
+    if(!done){
+      html+=`<button class="btn btn-accent" onclick="markDayDone(${d});closeModal();">Marchează finalizat</button>`;
+    } else {
+      html+=`<button class="btn btn-secondary" onclick="unmarkDay(${d});closeModal();">Anulează</button>`;
+    }
+  }
+  document.getElementById('day-modal-content').innerHTML=html;
+  document.getElementById('day-modal').classList.add('show');
+}
+
+function closeModal(){document.getElementById('day-modal').classList.remove('show');}
+document.getElementById('day-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ======== SCREEN: EXERCITII ========
+let activeFilter='all';
+function renderExercitii(){
+  const filters=[{k:'all',l:'Toate'},{k:'pull',l:'Tragere'},{k:'push',l:'Împingere'},{k:'core',l:'Core'},{k:'hold',l:'Izometric'}];
+  let fhtml='';
+  filters.forEach(f=>{
+    fhtml+=`<div class="filter-pill ${activeFilter===f.k?'active':''}" onclick="setFilter('${f.k}')">${f.l}</div>`;
+  });
+  document.getElementById('filter-row').innerHTML=fhtml;
+
+  const filtered=activeFilter==='all'?EXERCISES_DB:EXERCISES_DB.filter(e=>e.type===activeFilter);
+  const typeColors={pull:'#4a9eff',push:'#ff6b6b',core:'#a78bfa',hold:'#ffb347'};
+  const typeLabels={pull:'Tragere',push:'Împingere',core:'Core',hold:'Izometric'};
+  const badgeCls={pull:'badge-pull',push:'badge-push',core:'badge-core',hold:'badge-hold'};
+
+  let html='<div class="fade-in">';
+  filtered.forEach(ex=>{
+    html+=`<div class="ex-card">
+      <div class="ex-card-head">
+        <div class="ex-card-name">${ex.name}</div>
+        <span class="badge ${badgeCls[ex.type]}">${typeLabels[ex.type]}</span>
+      </div>
+      <div class="ex-card-body">${ex.desc}</div>
+      ${ex.tips?`<div style="margin-top:8px;font-size:12px;color:var(--accent);background:rgba(200,245,102,0.06);border-radius:8px;padding:8px 10px;">💡 ${ex.tips}</div>`:''}
+      <div class="ex-card-meta">
+        <span class="ex-card-tag">${ex.muscle}</span>
+        <span class="ex-card-tag">S${ex.week.join(', S')}</span>
+      </div>
+    </div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('ex-list').innerHTML=html;
+}
+
+function setFilter(k){activeFilter=k;renderExercitii();}
+
+// ======== SCREEN: STATISTICI ========
+function renderStatistici(){
+  const done=state.completed.length;
+  const total=20;
+  const pct=Math.round(done/total*100);
+
+  // Streak calc
+  let streak=0;
+  const sorted=[...state.completed].sort((a,b)=>a-b);
+  if(sorted.length>0){
+    streak=1;
+    for(let i=sorted.length-1;i>0;i--){
+      const ai=WORKOUT_DAYS.indexOf(sorted[i]);
+      const bi=WORKOUT_DAYS.indexOf(sorted[i-1]);
+      if(ai-bi===1)streak++;else break;
+    }
+  }
+
+  // Per week breakdown
+  const byWeek=[1,2,3,4].map(w=>{
+    const wdays=WORKOUT_DAYS.filter(d=>dayToWeek(d)===w);
+    const wdone=wdays.filter(d=>state.completed.includes(d)).length;
+    return{w,total:wdays.length,done:wdone};
+  });
+
+  // Circumference for ring
+  const r=70,circ=2*Math.PI*r;
+  const offset=circ-(circ*pct/100);
+
+  let html=`<div class="fade-in">`;
+
+  // Stat boxes
+  html+=`<div class="stats-hero">
+    <div class="stat-box"><div class="val accent">${done}</div><div class="lbl">Zile completate</div></div>
+    <div class="stat-box"><div class="val">${total-done}</div><div class="lbl">Rămase</div></div>
+    <div class="stat-box"><div class="val accent">${streak}</div><div class="lbl">Serie curentă</div></div>
+    <div class="stat-box"><div class="val">${pct}%</div><div class="lbl">Progres</div></div>
+  </div>`;
+
+  // Ring
+  html+=`<div class="prog-ring-wrap">
+    <svg width="180" height="180" viewBox="0 0 180 180">
+      <circle cx="90" cy="90" r="${r}" fill="none" stroke="var(--bg3)" stroke-width="14"/>
+      <circle cx="90" cy="90" r="${r}" fill="none" stroke="#c8f566" stroke-width="14"
+        stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"
+        transform="rotate(-90 90 90)" style="transition:stroke-dashoffset 0.8s;"/>
+      <text x="90" y="85" text-anchor="middle" fill="var(--text)" font-size="28" font-weight="600" font-family="DM Sans">${pct}%</text>
+      <text x="90" y="108" text-anchor="middle" fill="var(--text2)" font-size="13" font-family="DM Sans">finalizat</text>
+    </svg>
+  </div>`;
+
+  // Per week
+  html+=`<div class="section-title">Pe săptămâni</div>`;
+  html+=`<div class="bar-chart">`;
+  const wColors=['#4a9eff','#a78bfa','#ffb347','#c8f566'];
+  const wNames=['Activare','Volum','Forță','Peak'];
+  byWeek.forEach(({w,total:t,done:d2})=>{
+    const p=t>0?Math.round(d2/t*100):0;
+    html+=`<div class="bar-row">
+      <div class="bar-label" style="font-size:12px;color:var(--text2);">S${w} ${wNames[w-1]}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${wColors[w-1]};"></div></div>
+      <div class="bar-val">${d2}/${t}</div>
+    </div>`;
+  });
+  html+=`</div>`;
+
+  // Streak highlight
+  if(streak>=3){
+    html+=`<div class="streak-card">
+      <div class="streak-num">${streak}</div>
+      <div><div style="font-size:15px;font-weight:500;">Serie activă</div><div style="font-size:13px;color:var(--text2);margin-top:4px;">Continuă — nu rupe seria!</div></div>
+    </div>`;
+  }
+
+  html+=`</div>`;
+  document.getElementById('stats-content').innerHTML=html;
+}
+
+// ======== SCREEN: SETARI ========
+function renderSetari(){
+  let html=`<div class="fade-in">
+    <div class="card">
+      <div style="font-size:13px;color:var(--text2);margin-bottom:12px;">Program</div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-label">Data de start</div>
+          <div class="settings-desc">${new Date(state.startDate).toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'})}</div>
+        </div>
+        <button onclick="resetStart()" style="background:var(--bg3);border:0.5px solid var(--border);color:var(--text2);padding:6px 12px;border-radius:20px;font-family:inherit;font-size:13px;cursor:pointer;">Schimbă</button>
+      </div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-label">Notificări</div>
+          <div class="settings-desc">Reminder zilnic pentru antrenament</div>
+        </div>
+        <div class="toggle ${state.reminders?'on':''}" id="toggle-remind" onclick="toggleReminders()">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+      ${state.reminders?`<div class="settings-row">
+        <div class="settings-label">Ora reminder</div>
+        <input type="time" value="${state.reminderTime}" onchange="state.reminderTime=this.value;save();" style="background:var(--bg3);color:var(--text);border:0.5px solid var(--border);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:14px;">
+      </div>`:''}
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;color:var(--text2);margin-bottom:12px;">Date</div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-label">Zile completate</div>
+          <div class="settings-desc">${state.completed.length} din 20 zile de antrenament</div>
+        </div>
+      </div>
+      <button class="btn btn-danger" onclick="confirmReset()">Resetează tot progresul</button>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;color:var(--text2);margin-bottom:8px;">Despre aplicație</div>
+      <div style="font-size:14px;color:var(--text2);line-height:1.6;">Program calistenie 30 zile pentru nivel zero. Construit pentru bara de tracțiuni + paralele, acasă, fără echipament extra.<br><br>Bara de tracțiuni + paralele = tot ce ai nevoie pentru un upper body complet.</div>
+    </div>
+  </div>`;
+  document.getElementById('setari-content').innerHTML=html;
+}
+
+function toggleReminders(){
+  state.reminders=!state.reminders;save();
+  if(state.reminders&&'Notification' in window){Notification.requestPermission();}
+  renderSetari();
+}
+
+function resetStart(){
+  if(confirm('Schimbi data de start la azi?')){state.startDate=new Date().toISOString();save();renderAll();}}
+
+function confirmReset(){
+  if(confirm('Ești sigur? Tot progresul va fi șters.')){
+    state.completed=[];state.exProgress={};state.startDate=new Date().toISOString();save();renderAll();
+    alert('Progresul a fost resetat. La muncă!');
+  }
+}
+
+// ======== CONFETTI ========
+function confetti(){
+  const wrap=document.getElementById('confetti-wrap');
+  wrap.style.display='block';wrap.innerHTML='';
+  const colors=['#c8f566','#4a9eff','#ff6b6b','#a78bfa','#ffb347'];
+  for(let i=0;i<60;i++){
+    const dot=document.createElement('div');
+    const size=Math.random()*8+4;
+    const x=Math.random()*100;
+    const delay=Math.random()*0.5;
+    const dur=Math.random()*1+1;
+    dot.style.cssText=`position:absolute;top:-10px;left:${x}%;width:${size}px;height:${size}px;border-radius:${Math.random()>0.5?'50%':'2px'};background:${colors[Math.floor(Math.random()*colors.length)]};animation:fall ${dur}s ${delay}s ease-in forwards;`;
+    wrap.appendChild(dot);
+  }
+  const style=document.createElement('style');
+  style.textContent='@keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0;}}';
+  wrap.appendChild(style);
+  setTimeout(()=>{wrap.style.display='none';wrap.innerHTML='';},2500);
+}
+
+// ======== NAVIGATION ========
+function switchTab(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='azi')renderAzi();
+  else if(name==='program')renderProgram();
+  else if(name==='exercitii')renderExercitii();
+  else if(name==='statistici')renderStatistici();
+  else if(name==='setari')renderSetari();
+}
+
+function renderAll(){renderAzi();renderProgram();renderExercitii();renderStatistici();renderSetari();}
+
+// ======== INIT ========
+load();
+renderAzi();
+</script>
+</body>
+</html>
